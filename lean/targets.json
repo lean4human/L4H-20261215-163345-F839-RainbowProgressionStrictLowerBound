@@ -12,22 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "ad59392989e703e184fc5ecadce13aaadc78db069ad495d0e3d28a14df4ab21d",
-      "source": {
-        "revision": "17b1c70ea6d55545361478c274171148e95c1571",
-        "path": "README.md",
-        "sha256": "49b8fa8b1c55bf04435a79155e7b30d93b41b777134be668cc8dd09ef3f46192",
-        "authors": [
-          "Jacob Fox",
-          "Veselin Jungić",
-          "Mohammad Mahdian",
-          "Jaroslav Nešetřil",
-          "Radoš Radoičić"
-        ],
-        "locator": "Open Problem Garden, node 426, Discussion, second paragraph, JLMNR strict lower bound",
-        "prior_credit": "The Garden credits Jacob Fox, Veselin Jungić, Mohammad Mahdian, Jaroslav Nešetřil and Radoš Radoičić. Their paper lists Jacob Fox as Jacob Licht."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $k\\ge 3$, the threshold exists and satisfies $\\lfloor k^2/4\\rfloor<T_k$.",
@@ -39,7 +23,47 @@
           "title": "全异色等差数列颜色阈值的严格下界",
           "value": "下取整处的严格不等式直接给出四项情形的结论，并说明更长的数列需要比项数更多的颜色。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Lengths begin at three and every class has positive size. The last index must be less than the interval size. A positive common difference excludes a constant progression.",
+        "correspondence": {
+          "conclusion": "The left side uses natural division by four, hence the floor. Strict inequality at the endpoint is part of the statement.",
+          "correspondence": "Subtract one from each position in the original interval. This preserves the step and all color counts. Positive steps make the last position the largest. Checking increasing pairs of indices tests all distinct pairs. Images in the archive are transcribed from their formula alt text, retaining the source spelling.",
+          "definitions": "RainbowForces demands equal fiber sizes and a progression with pairwise unequal colors. RainbowThreshold selects a successful palette no larger than any other successful palette.",
+          "hypotheses": "A single palette size must work for every positive class size and every balanced coloring. The first term and step can depend on both.",
+          "reviewer": "site-review-vzLt8sVNeJpTCwtr_CA0TF0v2Qc6wYUN5ThbE2Uj46Y",
+          "scope": "The entry separates the left half of the cited chain of inequalities. Its two immediate numerical consequences have their own locators.",
+          "source_statement": "For every integer $k\\ge 3$, the threshold exists and satisfies $\\lfloor k^2/4\\rfloor<T_k$."
+        },
+        "dependencies": "Mathlib supplies finite ranges, filtering and cardinalities. The target defines both the forcing property and its least positive palette size. It assumes no prior estimate.",
+        "domains": "All counts are natural numbers with explicit positivity conditions. The palette Fin t has t distinct labels. Each coloring on the finite interval extends to the naturals since t is positive.",
+        "evidence": {
+          "audit_sha256": "35525178c15add58e48c6e0b06cec60affe7ecc75fb0e8ae0cd6c7bb3187d442",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0da5177a2b010e679355a86e0b559094ba822c25f97e9779a204e29e408fd44c"
+        },
+        "nonvacuity": "For every positive t and n, consecutive blocks of length n give a balanced coloring. At multiplicity one, every interval of at least k colors has a rainbow progression of length k. Fewer colors cannot suffice at any multiplicity.",
+        "preparer": "site-publication-17b1c70ea6d55545361478c274171148e95c1571",
+        "reviewer": "site-review-vzLt8sVNeJpTCwtr_CA0TF0v2Qc6wYUN5ThbE2Uj46Y",
+        "source_sha256": "49b8fa8b1c55bf04435a79155e7b30d93b41b777134be668cc8dd09ef3f46192",
+        "target_digest": "ad59392989e703e184fc5ecadce13aaadc78db069ad495d0e3d28a14df4ab21d"
+      },
+      "source": {
+        "authors": [
+          "Jacob Fox",
+          "Veselin Jungić",
+          "Mohammad Mahdian",
+          "Jaroslav Nešetřil",
+          "Radoš Radoičić"
+        ],
+        "locator": "Open Problem Garden, node 426, Discussion, second paragraph, JLMNR strict lower bound",
+        "path": "README.md",
+        "prior_credit": "The Garden credits Jacob Fox, Veselin Jungić, Mohammad Mahdian, Jaroslav Nešetřil and Radoš Radoičić. Their paper lists Jacob Fox as Jacob Licht.",
+        "revision": "17b1c70ea6d55545361478c274171148e95c1571",
+        "sha256": "49b8fa8b1c55bf04435a79155e7b30d93b41b777134be668cc8dd09ef3f46192"
+      },
+      "state": "ready",
+      "target_digest": "ad59392989e703e184fc5ecadce13aaadc78db069ad495d0e3d28a14df4ab21d"
     }
   }
 }

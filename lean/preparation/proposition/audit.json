@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "即使只有一个数满足强制性质，该数也与自身比较而取等。",
+      "clause": "minimum",
+      "conclusion": "既断言阈值实际达到又明确了最小性，因而阈值唯一。",
+      "definitions": "要求该数自身强制出现彩色等差数列，并小于等于每个可行数。",
+      "dependencies": "最小性通过自然数的通常序表达，不假定强制性质对颜色数单调。",
+      "hypotheses": "候选色数必须为正，空色集不能用来制造真空的全称命题。",
+      "nonvacuity": "原文所引命题五的计数上界提供至少一个正的可行色数。",
+      "quantifiers": "长度给定以后，在全部具有强制性质的自然数色数中取最小值。",
+      "scope_and_credit": "定义段要求最少颜色数，存在性不能用空集的默认下确界替代。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "每色仅出现一次也要满足结论，零次则排除空区间。",
+      "clause": "multiplicity",
+      "conclusion": "同一个色数必须对全部正的重复次数都有强制性质。",
+      "definitions": "重复次数表示每个色类的大小，乘以总色数得到区间长度。",
+      "dependencies": "自然数乘法实现正区间的总长度，不改变其整数取值约定。",
+      "hypotheses": "次数是正整数，颜色之间没有各自可变的重复次数。",
+      "nonvacuity": "一和二都给出合法的重复次数，任意大次数也在范围中。",
+      "quantifiers": "固定颜色数后逐一全称量化每个严格为正的重复次数。",
+      "scope_and_credit": "原定义中每个正整数的全称条件位于颜色阈值的内部。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小位置零代表原位置一，最大位置对应原区间的右端。",
+      "clause": "palette",
+      "conclusion": "限制与延拓说明有限区间上的所有染色都受到检验。",
+      "definitions": "只读从零到总长减一的位置，向右平移一格即原文区间。",
+      "dependencies": "有限类型提供恰好既定数量的颜色，自然数函数便于按位置读取。",
+      "hypotheses": "正的色数保证可以用任一固定颜色填充区间外的位置。",
+      "nonvacuity": "按下标模颜色总数循环着色会得到实际可用的等量染色。",
+      "quantifiers": "对每个允许长度遍历自然数到给定有限色集的所有函数。",
+      "scope_and_credit": "所有颜色都可用，后续等量假设排除不符合原文的染色。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当每色一次时所有色类都是单元集，不能有重复或未用的颜色。",
+      "clause": "equal",
+      "conclusion": "每个合格染色的色类等大，区间外的值对基数无影响。",
+      "definitions": "从有限初段筛出具有指定色标的位置后取基数。",
+      "dependencies": "有限集初段、筛选和基数直接描述各色原像在区间中的大小。",
+      "hypotheses": "这些基数必须逐个等于同一个正整数，故每色确实使用。",
+      "nonvacuity": "把每一个色标连续使用指定次数就给出一组等量色块。",
+      "quantifiers": "每种可选颜色分别统计全部有效位置上该色出现的次数。",
+      "scope_and_credit": "与讨论段中每个颜色都恰好出现同样次数的解释一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许公差一和末项取总长减一，拒绝公差零以及越过端点。",
+      "clause": "progression",
+      "conclusion": "从第零项到最后一项给出恰好指定长度的递增等差数列。",
+      "definitions": "第一个位置为起点，末项为起点加长度减一次公差。",
+      "dependencies": "自然数乘加和保序性保证只检查末项足以控制中间项。",
+      "hypotheses": "公差为正且末项严格小于区间总长，所有中间项自动在内。",
+      "nonvacuity": "区间长度至少等于项数时，从零开始取连续位置即可满足几何条件。",
+      "quantifiers": "给定等量染色后存在一个自然起点和一个严格正的公差。",
+      "scope_and_credit": "平移一次保留等差性和正公差，区间外不提供额外见证。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长度三时三对全查，第一项与第三项重色也会失败。",
+      "clause": "different",
+      "conclusion": "选取的全部位置两两异色，也包含不相邻的位置对。",
+      "definitions": "不同下标必须得到不同色标，正好表达颜色映射的单射性。",
+      "dependencies": "下标全序与颜色不等关系的对称性保证没有遗漏逆序对。",
+      "hypotheses": "下标严格有序排除自身比较，每一对不同下标都能排成此序。",
+      "nonvacuity": "颜色数等于项数且每色一次时，整个连续区间就给出异色实例。",
+      "quantifiers": "对两个按严格增序排列且后一项小于总项数的下标全称检查。",
+      "scope_and_credit": "对应定义段禁止任意两项同色的要求，不添加覆盖全部色标的条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三项时商为二，四项时商恰为四，严格性两处都保留。",
+      "clause": "assertion",
+      "conclusion": "取整结果必须严格小于阈值，等号不被允许。",
+      "definitions": "自然数的平方除以四取整数商，恰给出向下取整的下界。",
+      "dependencies": "自然数除法在正分母上实现取整，阈值存在可由同段上界保证。",
+      "hypotheses": "限定长度从三开始，色数由最小性关系约束且为正整数。",
+      "nonvacuity": "三项时三个颜色满足阈值定义，具体值超过二。",
+      "quantifiers": "对每个至少为三的整数长度，要求存在相应的最小强制色数。",
+      "scope_and_credit": "只取第二段复合不等式的左半，原论文第五命题区分奇偶构造。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0da5177a2b010e679355a86e0b559094ba822c25f97e9779a204e29e408fd44c",
+  "repository": "lean4human/L4H-20261215-163345-F839-RainbowProgressionStrictLowerBound",
+  "reviewer_operation": "site-review-vzLt8sVNeJpTCwtr_CA0TF0v2Qc6wYUN5ThbE2Uj46Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "讨论第二段左半与原论文十七至十八页命题五同为严格下界。奇偶两种极端着色中每色两次。要覆盖任意更小的正色数，截取其两倍长度的前缀，单点色类数必为偶数，配成对而保留原有双点色类。如此每个原有的同色对仍在同一色类中，不需要关于色数的单调性假设。原文略写偶数情形，引用定位已指出。",
+  "source_digest": "49b8fa8b1c55bf04435a79155e7b30d93b41b777134be668cc8dd09ef3f46192",
+  "target_id": "proposition"
+}

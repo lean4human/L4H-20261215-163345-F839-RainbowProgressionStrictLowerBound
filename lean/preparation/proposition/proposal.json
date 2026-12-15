@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "the minimal number",
+      "id": "minimum",
+      "lean_fragment": "RainbowForces k t ∧ ∀ u : ℕ, RainbowForces k u → t ≤ u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $ n\\in \\mathbb{N} $",
+      "id": "multiplicity",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every equinumerous $ t $-coloring",
+      "id": "palette",
+      "lean_fragment": "∀ c : ℕ → Fin t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each color is used $ n $ times",
+      "id": "equal",
+      "lean_fragment": "∀ b : Fin t, ((Finset.range (t * n)).filter (fun x => c x = b)).card = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a rainbow $ AP(k) $",
+      "id": "progression",
+      "lean_fragment": "∃ a d : ℕ, 0 < d ∧ a + (k - 1) * d < t * n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does not containt two terms of the same color",
+      "id": "different",
+      "lean_fragment": "∀ i j : ℕ, i < j → j < k → c (a + i * d) ≠ c (a + j * d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lfloor \\frac{k^2}{4}\\rfloor <T_k",
+      "id": "assertion",
+      "lean_fragment": "∀ k : ℕ, 3 ≤ k → ∃ t : ℕ, RainbowThreshold k t ∧ k ^ 2 / 4 < t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-17b1c70ea6d55545361478c274171148e95c1571",
+  "reading": {
+    "en": {
+      "contribution": "The strict inequality at the rounded endpoint controls the four-term case and forces more colors than terms at every larger length.",
+      "credit": "The Garden credits Jacob Fox, Veselin Jungić, Mohammad Mahdian, Jaroslav Nešetřil and Radoš Radoičić. Their paper lists Jacob Fox as Jacob Licht.",
+      "motivation": "A progression needs at least as many colors as terms. Balanced color classes allow a much stronger obstruction.",
+      "statement": "For every integer $k\\ge 3$, the threshold exists and satisfies $\\lfloor k^2/4\\rfloor<T_k$.",
+      "title": "A strict lower bound for the rainbow progression threshold"
+    },
+    "zh": {
+      "contribution": "下取整处的严格不等式直接给出四项情形的结论，并说明更长的数列需要比项数更多的颜色。",
+      "credit": "题库将这一问题归于 Jacob Fox、Veselin Jungić、Mohammad Mahdian、Jaroslav Nešetřil 和 Radoš Radoičić。原论文中 Jacob Fox 署名 Jacob Licht。",
+      "motivation": "全异色数列至少需要和项数一样多的颜色。等量染色还允许构造更强的障碍。",
+      "statement": "对每个整数 $k\\ge 3$，颜色阈值存在且满足 $\\lfloor k^2/4\\rfloor<T_k$。",
+      "title": "全异色等差数列颜色阈值的严格下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-163345-F839-RainbowProgressionStrictLowerBound",
+  "review_scope": {
+    "boundary_cases": "Lengths begin at three and every class has positive size. The last index must be less than the interval size. A positive common difference excludes a constant progression.",
+    "correspondence": {
+      "conclusion": "The left side uses natural division by four, hence the floor. Strict inequality at the endpoint is part of the statement.",
+      "correspondence": "Subtract one from each position in the original interval. This preserves the step and all color counts. Positive steps make the last position the largest. Checking increasing pairs of indices tests all distinct pairs. Images in the archive are transcribed from their formula alt text, retaining the source spelling.",
+      "definitions": "RainbowForces demands equal fiber sizes and a progression with pairwise unequal colors. RainbowThreshold selects a successful palette no larger than any other successful palette.",
+      "hypotheses": "A single palette size must work for every positive class size and every balanced coloring. The first term and step can depend on both.",
+      "reviewer": "site-review-vzLt8sVNeJpTCwtr_CA0TF0v2Qc6wYUN5ThbE2Uj46Y",
+      "scope": "The entry separates the left half of the cited chain of inequalities. Its two immediate numerical consequences have their own locators.",
+      "source_statement": "For every integer $k\\ge 3$, the threshold exists and satisfies $\\lfloor k^2/4\\rfloor<T_k$."
+    },
+    "dependencies": "Mathlib supplies finite ranges, filtering and cardinalities. The target defines both the forcing property and its least positive palette size. It assumes no prior estimate.",
+    "domains": "All counts are natural numbers with explicit positivity conditions. The palette Fin t has t distinct labels. Each coloring on the finite interval extends to the naturals since t is positive.",
+    "nonvacuity": "For every positive t and n, consecutive blocks of length n give a balanced coloring. At multiplicity one, every interval of at least k colors has a rainbow progression of length k. Fewer colors cannot suffice at any multiplicity.",
+    "preparer": "site-publication-17b1c70ea6d55545361478c274171148e95c1571",
+    "reviewer": "site-review-vzLt8sVNeJpTCwtr_CA0TF0v2Qc6wYUN5ThbE2Uj46Y",
+    "source_sha256": "49b8fa8b1c55bf04435a79155e7b30d93b41b777134be668cc8dd09ef3f46192",
+    "target_digest": "ad59392989e703e184fc5ecadce13aaadc78db069ad495d0e3d28a14df4ab21d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jacob Fox",
+      "Veselin Jungić",
+      "Mohammad Mahdian",
+      "Jaroslav Nešetřil",
+      "Radoš Radoičić"
+    ],
+    "locator": "Open Problem Garden, node 426, Discussion, second paragraph, JLMNR strict lower bound",
+    "path": "README.md",
+    "prior_credit": "The Garden credits Jacob Fox, Veselin Jungić, Mohammad Mahdian, Jaroslav Nešetřil and Radoš Radoičić. Their paper lists Jacob Fox as Jacob Licht.",
+    "revision": "17b1c70ea6d55545361478c274171148e95c1571",
+    "sha256": "49b8fa8b1c55bf04435a79155e7b30d93b41b777134be668cc8dd09ef3f46192"
+  },
+  "source_digest": "49b8fa8b1c55bf04435a79155e7b30d93b41b777134be668cc8dd09ef3f46192",
+  "sources": {
+    "README.md": {
+      "sha256": "49b8fa8b1c55bf04435a79155e7b30d93b41b777134be668cc8dd09ef3f46192"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Card\nimport Mathlib.Data.Finset.Range\n\ndef RainbowForces (k t : ℕ) : Prop :=\n  0 < t ∧ ∀ n : ℕ, 0 < n → ∀ c : ℕ → Fin t,\n    (∀ b : Fin t, ((Finset.range (t * n)).filter (fun x => c x = b)).card = n) →\n    ∃ a d : ℕ, 0 < d ∧ a + (k - 1) * d < t * n ∧\n      ∀ i j : ℕ, i < j → j < k → c (a + i * d) ≠ c (a + j * d)\n\ndef RainbowThreshold (k t : ℕ) : Prop :=\n  RainbowForces k t ∧ ∀ u : ℕ, RainbowForces k u → t ≤ u\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 3 ≤ k → ∃ t : ℕ, RainbowThreshold k t ∧ k ^ 2 / 4 < t\n",
+    "state": "preparing",
+    "target_digest": "ad59392989e703e184fc5ecadce13aaadc78db069ad495d0e3d28a14df4ab21d"
+  },
+  "target_id": "proposition"
+}
